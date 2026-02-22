@@ -85,7 +85,7 @@ const LocationListPage = () => {
                 <form onSubmit={handleSubmit} className="course-form">
 
                     <div className="form-group">
-                        <label htmlFor="name">Namm</label>
+                        <label htmlFor="name">Namn</label>
                         <input type="text" id="name" value={locationData.name} onChange={(e) => setLocationsData({...locationData, name: e.target.value})} placeholder="Ange platsens namn" required />
                     </div>
 

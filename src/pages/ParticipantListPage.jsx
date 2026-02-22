@@ -103,12 +103,12 @@ const ParticipantListPage = () => {
 
                     <div className="form-group">
                         <label htmlFor="email">E-mail</label>
-                        <input type="text" id="email" value={participantData.expertise} onChange={(e) => setParticipantsData({...participantData, expertise: e.target.value})} placeholder="Ange deltagarens expertise" required />
+                        <input type="text" id="email" value={participantData.expertise} onChange={(e) => setParticipantsData({...participantData, email: e.target.value})} placeholder="Ange deltagarens e-postadress" required />
                     </div>
 
                     <div className="form-group">
                         <label htmlFor="phoneNumber">Phone Number</label>
-                        <input type="text" id="phoneNumber" value={participantData.phoneNumber} onChange={(e) => setParticipantsData({...participantData, phoneNumber: e.target.value})} placeholder="Ange deltagarens e-postadress" required />
+                        <input type="text" id="phoneNumber" value={participantData.phoneNumber} onChange={(e) => setParticipantsData({...participantData, phoneNumber: e.target.value})} placeholder="Ange deltagarens telefonnummer" required />
                     </div>
 
                     <button type="submit" className="btn-add">Lägg till deltagare</button>

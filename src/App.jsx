@@ -32,7 +32,7 @@ function App(){
             <Routes>
               <Route path="/courses" element={<CoursesListPage />} />
               <Route path="/courses/:courseCode/edit" element={<CourseEditPage />} />
-              <Route path="/sessions" element={<SessionListPage />} />
+              <Route path="/course-sessions" element={<SessionListPage />} />
               <Route path="/teachers" element={<TeachersListPage />} />
               <Route path="/teacher/:email/edit" element={<TeacherEditPage />} />
               <Route path="/participants" element={<ParticipantListPage />} /> 

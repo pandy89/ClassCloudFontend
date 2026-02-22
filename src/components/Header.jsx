@@ -10,7 +10,7 @@ function Header() {
                     <NavLink to="/courses">Kurser</NavLink>
                 </li>
                 <li className="nav-link">
-                    <NavLink to="/sessions">Kurstillfällen</NavLink>
+                    <NavLink to="/course-sessions">Kurstillfällen</NavLink>
                 </li>              
                 <li className="nav-link">
                     <NavLink to="/teachers">Lärare</NavLink>
