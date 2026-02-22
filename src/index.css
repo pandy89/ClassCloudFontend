@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+:root{    
+    --color-bg: #121212;
+    --color-surface: #1e1e1e;
+    --color-surface-elevated: #cbd5e1;
+
+    --color-border: #333333;
+    --color-border-hover: #059705;    
+
+    --color-text-primary: #f3f4f6;
+    --color-text-secondary: #cecece;
+    --color-text-hover:#059705;
+    --color-text-placeholder: #808080;
+
+    --button-primary-color: #059705;
+    --button-hover-background-color: #015701;
+    --button-text-color: #f3f4f6;
+
+    --button-delete-color: #c72210;
+    --button-delete-hover-color: #8b170b;
+
+    --button-edit-color: #6a6d72;
+    --button-edit-hover-color: #464747;
+
+    --color-success: hsla(142, 55%, 48%, 1);
+    --color-warning: hsla(45, 85%, 62%, 1);
+    --color-error: hsla(4, 85%, 60%, 1);
+    
+    --font-family-1: "Inter", sans-serif;
+    --font-family-2: "Urbanist", sans-serif;
+}
+
+html, body{
+    margin: 0;
+    scroll-behavior: smooth;    
+    background-color: var(--color-bg);  
+    color: var(--color-text-primary);
+    font-family: var(--font-family-1);
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.5;
+    height: 100%;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    margin: 0 auto;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Navbar --- */
+.navbar{
+    background-color: var(--color-bg);
+    width: 1400px;
+    margin: 0 auto;
+    align-items: left;
+}
+
+.nav-links{
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    padding: 1rem 1rem 1rem 0;
+    margin: 0;
+    color: var(--color-text-primary);
+    
+    .nav-link a{
+        text-decoration: none;
+        color: var(--color-text-hover);
+
+        &:hover{
+            text-decoration: underline;
+            color: var(--color-text-hover) !important;
+        }
+
+        &:visited{
+            color: var(--color-text-primary);
+
+        }
+    }
+}
+
+.active{
+    text-decoration: underline !important;
+    color: var(--color-text-hover) !important;
+}
+
+/* Buttons */
+.btn-edit { 
+    background-color: var(--button-edit-color); 
+    color: var(--button-text-color);
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-family: var(--font-family-1);
+
+    &:hover {
+        background-color: var(--button-edit-hover-color);
+    }
+}
+
+.btn-delete { 
+    background-color: var(--button-delete-color);
+    color: var(--button-text-color); 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer;
+    font-family: var(--font-family-1);
+
+    &:hover {
+        background-color: var(--button-delete-hover-color);
+    }
+}
+
+.btn-save { 
+    background-color: #474848; 
+    color: var(--button-text-color);
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; flex: 2; 
+}
+
+.btn-cancel { 
+    background-color: #e74c3c; 
+    color: var(--button-text-color);
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    flex: 1; 
+}
+
+.btn-add {
+    background-color: var(--button-primary-color);
+    color: var(--button-text-color);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-family-1);
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: var(--button-hover-background-color);
+    }
+}
+
+.close-x { 
+    background: none; 
+    border: none; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+}
+
+
+
+/* CONTENT AREA */
+.content-container {
+    display: flex;
+    gap: 3rem;
+    margin: 0 auto;
+    max-width: 1400px;
+}
+
+.list-section {
+    flex: 1;
+}
+
+.data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+}
+
+
+
+.data-list-item {
+    background-color: var(--color-surface);
+    padding: 1.2rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.data-list-item:hover {
+    border-color: var(--color-border-hover);
+    transform: translateY(-2px);
+}
+
+.test{
+    width: 350px;
+}
+
+.item-info{
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+.item-description{
+    max-width: 500px;
+
+}
+
+
+/* Footer */
+#footer{
+    padding: 1rem 0;
+    background-color: var(--color-bg);
+}
+
+.footer-area{
+    margin: 0;
+    text-align: center;
+}
+
+.copy{
+    font-family: var(--font-family-1);
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: var(--color-text-secondary);
+}
+
+
+
+
+
+/* Form */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-text-primary); 
+    font-size: 0.95rem;
+}
+
+/* (Input, Textarea, Select) */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-family: var(--font-family-1);
+    background-color: var(--color-input-bg); 
+    border: 1px solid var(--color-border); 
+    border-radius: 8px;  
+    color: var(--color-text-primary); 
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* Specifikt för select (drop-down) i Dark Mode */
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    /* Vi behåller den orangea pilen - den poppar riktigt bra mot svart! */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ea580c'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+/* Hover-effekt */
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover {
+    border-color: var(--color-border-hover);
+}
+
+/* Focus */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--color-border-hover);
+    background-color: #030712;
+    box-shadow: 0 0 0 3px rgba(38, 234, 12, 0.3);
+}
+
+/* Placeholder-text */
+::placeholder {
+    color: var(--color-text-placeholder);
+}
