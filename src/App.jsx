@@ -12,6 +12,8 @@ import ParticipantListPage from '@/pages/ParticipantListPage.jsx'
 import ParticipantEditPage from '@/pages/ParticipantEditPage.jsx'
 
 import LocationListPage from '@/pages/LocationListPage.jsx'
+import LocationEditPage from '@/pages/LocationEditPage.jsx'
+
 import RegistrationListPage from '@/pages/RegistrationListPage.jsx'
 import NotFoundPage from '@/pages/NotFoundPage'
 
@@ -35,7 +37,8 @@ function App(){
               <Route path="/teacher/:email/edit" element={<TeacherEditPage />} />
               <Route path="/participants" element={<ParticipantListPage />} /> 
               <Route path="/participant/:email/edit" element={<ParticipantEditPage />} />
-              <Route path="/locations" element={<LocationListPage />} />             
+              <Route path="/locations" element={<LocationListPage />} />  
+              <Route path="/location/:name/edit" element={<LocationEditPage />} />           
               <Route path="/registrations" element={<RegistrationListPage />} />
               <Route path="/*" element={<NotFoundPage />} />
             </Routes>            
