@@ -58,6 +58,25 @@ const SessionListPage = () => {
         }
     };
 
+    const handleSubmit = async (e) => {
+    e.preventDefault();
+        try {
+            const response = await fetch(`${APIS_URL}course-sessions`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+            });
+
+            if (!response.ok) throw new Error("Gick inte att spara kurstillfället");
+
+            setFormData({ courseName: '', courseCode: '', name: '', startDate: '', endDate: '', maxParticipants: '' });
+            fetchData(); 
+        } 
+        catch (err) {
+            alert(`Hoppsan: ${err.message}`);
+        }
+    };
+
     // Copilot har hjälpt mig att skapa listan för att visa kurstillfällena.
     return (    
         <div className="content-container">
@@ -86,6 +105,7 @@ const SessionListPage = () => {
                         <p className="item-info">{session.location?.name}</p>
                     </div>
 
+                    {/* Edit button */}
                     <div>
                         <Link to={`/courses/${session.course?.courseCode}/edit`}>
                             <button className="btn-edit" onClick={() => setEditingCourseSession(session)}>
@@ -93,6 +113,7 @@ const SessionListPage = () => {
                             </button>
                         </Link>
                     </div>
+                    {/* Delete btn*/}
                     <div>
                         <button className="btn-delete" onClick={() => handleDelete(session.id)}>
                             Ta bort
@@ -101,6 +122,56 @@ const SessionListPage = () => {
                 </li>
             ))}
         </ul>
+
+        <div>
+              <h3>Lägg till nytt kurstillfälle</h3>
+                <form onSubmit={handleSubmit} className="course-form">
+                    {/* 
+                    Dropdown för att välja kurs
+                    Datumväljare för start och slutdatum
+                    Input för max antal deltagare
+                    Dropdown för att välja plats */
+                    }
+                    <div className="form-group">
+                        <label htmlFor="courseName">Kurs</label>
+                        <select id="courseName" value={formData.courseName} onChange={(e) => setFormData({...formData, courseName: e.target.value})} required >
+                            <option value="">Välj en kurs</option>
+                            {Courses.map(c => (
+                                <option key={c.id} value={c.id}>{c.courseCode} - {c.courseName}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="startDate">Startdatum</label>
+                        <input type="date" id="startDate" value={formData.startDate} onChange={(e) => setFormData({...formData, startDate: e.target.value})} required />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="endDate">Slutdatum</label>
+                        <input type="date" id="endDate" value={formData.endDate} onChange={(e) => setFormData({...formData, endDate: e.target.value})} required />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="maxParticipants">Max antal deltagare</label>
+                        <input type="number" id="maxParticipants" value={formData.maxParticipants} onChange={(e) => setFormData({...formData, maxParticipants: e.target.value})} required />
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="location">Plats</label>
+                        <select id="location" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} required >
+                            <option value="">Välj en plats</option>
+                            {Location.map(l => (
+                                <option key={l.id} value={l.id}>{l.name}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <button type="submit" className="btn-add">Lägg till nytt kurstillfälle</button>
+                </form>
+            </div>
+
+
         </div>
 
 
